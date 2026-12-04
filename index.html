@@ -143,6 +143,7 @@ section.band.alt{background:var(--surface);border-block:1px solid var(--line)}
 @media (max-width:820px){.sched{grid-template-columns:1fr}}
 
 .events{margin-top:28px;display:flex;flex-direction:column;gap:12px}
+.events:not(:has(.event)){display:none}
 .event{display:flex;gap:18px;align-items:center;background:var(--clay-soft);border-radius:var(--r);padding:18px 20px;min-width:0}
 .event .date{flex:none;width:64px;text-align:center;line-height:1.05}
 .event .date b{display:block;font-family:var(--display);font-size:2rem;font-weight:600;color:var(--clay)}
@@ -256,6 +257,7 @@ blockquote.jer cite{font-style:normal;font-size:.9rem;color:var(--muted)}
 .free{font-family:var(--body);font-size:.7rem;font-weight:600;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
 .copyline{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--bg);border-radius:10px;padding:10px 12px;min-width:0}
 .copyline span{min-width:0;overflow-wrap:anywhere;user-select:all;font-weight:600}
+#zelle{font-size:.86rem;letter-spacing:-.01em}
 .copyline button{all:unset;cursor:pointer;font-size:.82rem;font-weight:600;color:var(--clay);flex:none}
 .verse-sm{margin-top:24px;color:var(--muted);font-size:.95rem;max-width:70ch}
 @media (max-width:900px){.give{grid-template-columns:1fr}}
@@ -487,15 +489,24 @@ footer .motto{font-weight:800;color:var(--ink)}
 .tg-verse{border-left:3px solid #f5c518;padding-left:12px;font-style:italic;color:#171a21}
 .tg-verse b{font-style:normal;font-weight:700;color:#8a6100;font-size:.9em}
 .tg-firma{font-weight:600;color:#171a21}
+.tg-card.tg-temporada{background:linear-gradient(135deg,#fff6d6 0%,#e9f6ef 100%)}
+.tg-card.tg-temporada .tg-eyebrow svg{stroke:#c0392b}
 </style>
-<div class="tg-card" id="gracias2026" data-hasta="2026-11-27T23:59:59-05:00">
-  <span class="tg-eyebrow"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-9.3-9A5.4 5.4 0 0 1 12 6.6 5.4 5.4 0 0 1 21.3 12C19 16.6 12 21 12 21z"/></svg>Acción de Gracias</span>
-  <h2>¡Feliz Día de Acción de Gracias!</h2>
-  <p>Hoy damos gracias a Dios por su fidelidad y por cada familia que forma parte de CDA. Que tu mesa esté llena de paz, tu casa de su presencia y tu corazón de gratitud.</p>
-  <p class="tg-verse">“Entrad por sus puertas con acción de gracias, por sus atrios con alabanza; alabadle, bendecid su nombre.” <b>Salmo 100:4</b></p>
+<div class="tg-card tg-temporada" id="navidad2026" data-desde="2026-12-01T00:00:00-05:00" data-hasta="2026-12-26T23:59:59-05:00">
+  <span class="tg-eyebrow"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg>Navidad 2026</span>
+  <h2>¡Feliz Navidad, familia CDA!</h2>
+  <p>En esta temporada celebramos el regalo más grande: Jesús, el Salvador que nació para darnos vida nueva. Que su paz llene tu hogar y que esta Navidad sea un tiempo de esperanza, unidad y gratitud junto a los tuyos.</p>
+  <p class="tg-verse">“No temáis; porque he aquí os doy nuevas de gran gozo, que será para todo el pueblo: que os ha nacido hoy, en la ciudad de David, un Salvador, que es CRISTO el Señor.” <b>Lucas 2:10-11 · RVR1960</b></p>
   <p class="tg-firma">Con amor, Obispo Octavio Guillén y Pastora Andrea Orellana<br><small>CDA Casa del Alfarero</small></p>
 </div>
-<script>(function(){var e=document.getElementById('gracias2026');if(e&&new Date()>new Date(e.dataset.hasta)){var w=e.closest('.tg-wrap');(w||e).remove()}})();</script>
+<div class="tg-card tg-temporada" id="anonuevo2027" data-desde="2026-12-27T00:00:00-05:00" data-hasta="2027-01-06T23:59:59-05:00">
+  <span class="tg-eyebrow"><svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg>Año Nuevo</span>
+  <h2>¡Feliz Año Nuevo 2027!</h2>
+  <p>Damos gracias a Dios por todo lo que hizo en 2026 y entramos al nuevo año confiados en sus manos. Como barro en las manos del Alfarero, seguimos siendo formados por Él.</p>
+  <p class="tg-verse">“Por la misericordia de Jehová no hemos sido consumidos, porque nunca decayeron sus misericordias. Nuevas son cada mañana; grande es tu fidelidad.” <b>Lamentaciones 3:22-23 · RVR1960</b></p>
+  <p class="tg-firma">Con amor, Obispo Octavio Guillén y Pastora Andrea Orellana<br><small>CDA Casa del Alfarero</small></p>
+</div>
+<script>(function(){var n=new Date(),w=null;document.querySelectorAll('.tg-temporada').forEach(function(e){w=e.closest('.tg-wrap');if(n<new Date(e.dataset.desde)||n>new Date(e.dataset.hasta))e.remove()});if(w&&!w.querySelector('.tg-card'))w.remove()})();</script>
   </div>
 
   <!-- Palabra del domingo: se actualiza cada domingo -->
@@ -557,28 +568,6 @@ footer .motto{font-weight:800;color:var(--ink)}
       <div class="where"><span><b>Dirección:</b> 9227 2nd Avenue, Orlando, FL 32824</span><span><b>Teléfono:</b> (321) 315-1506</span></div>
       <div class="events" id="eventos">
         <span class="eyebrow">Próximos eventos</span>
-        <article class="event" data-hasta="2026-11-26T23:59:00-05:00">
-          <div class="date"><b>24</b><span>Nov</span></div>
-          <div class="info">
-            <h3>Esta semana no hay oración de 5:00 am</h3>
-            <p>El martes 24 y el jueves 26 de noviembre no habrá oración por videollamada.</p>
-          </div>
-        </article>
-        <article class="event" data-hasta="2026-11-25T23:59:00-05:00">
-          <div class="date"><b>25</b><span>Nov</span></div>
-          <div class="info">
-            <h3>Celebración de Thanksgiving</h3>
-            <p>Miércoles 25 de noviembre a las 7:30 pm. ¡Te esperamos para dar gracias juntos!</p>
-            <button class="btn regbtn" type="button" data-evento="Celebración de Thanksgiving" data-cuando="Miércoles 25 de noviembre · 7:30 pm" data-ini="20261125T193000" data-fin="20261125T213000">Regístrate</button>
-          </div>
-        </article>
-        <article class="event" data-hasta="2026-11-21T23:59:00-05:00">
-          <div class="date"><b>21</b><span>Nov</span></div>
-          <div class="info">
-            <h3>Culto en casa</h3>
-            <p>Sábado 21 de noviembre a las 7:30 pm, en casa de los pastores. Para la dirección, escríbenos por mensaje privado en Facebook o Instagram. ¡Los esperamos a todos!</p>
-          </div>
-        </article>
       </div>
     </div>
   </section>
