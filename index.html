@@ -489,9 +489,24 @@ footer .motto{font-weight:800;color:var(--ink)}
 .tg-verse{border-left:3px solid #f5c518;padding-left:12px;font-style:italic;color:#171a21}
 .tg-verse b{font-style:normal;font-weight:700;color:#8a6100;font-size:.9em}
 .tg-firma{font-weight:600;color:#171a21}
+.tg-card.tg-destacado{background:linear-gradient(135deg,#ffe066 0%,#f5c518 60%,#ffb81c 100%)}
+.tg-card.tg-destacado::after{background:#fff;opacity:.25}
+.tg-card.tg-destacado .tg-eyebrow{color:#171a21}
+.tg-card.tg-destacado .tg-eyebrow svg{stroke:#171a21}
+.tg-card.tg-destacado p{color:#171a21}
+.tg-card.tg-destacado .tg-verse{border-left-color:#171a21}
+.tg-card.tg-destacado .tg-verse b{color:#171a21}
+.tg-wrap .tg-card+.tg-card{margin-top:16px}
 .tg-card.tg-temporada{background:linear-gradient(135deg,#fff6d6 0%,#e9f6ef 100%)}
 .tg-card.tg-temporada .tg-eyebrow svg{stroke:#c0392b}
 </style>
+<div class="tg-card tg-destacado" id="santacena20261206" data-desde="2026-12-01T00:00:00-05:00" data-hasta="2026-12-06T23:59:59-05:00">
+  <span class="tg-eyebrow"><svg viewBox="0 0 24 24"><path d="M7 3h10l-1 7a4 4 0 0 1-8 0z"/><path d="M12 14v6M8 21h8"/></svg>Este domingo · 6 de diciembre</span>
+  <h2>Culto con Santa Cena</h2>
+  <p>Este domingo a las 12:00 pm celebramos juntos la Santa Cena del Señor. Ven con tu familia a recordar su sacrificio y a renovar tu comunión con Él.</p>
+  <p class="tg-verse">“Haced esto en memoria de mí.” <b>Lucas 22:19 · RVR1960</b></p>
+</div>
+<script>(function(){var e=document.getElementById('santacena20261206'),n=new Date();if(e&&(n<new Date(e.dataset.desde)||n>new Date(e.dataset.hasta)))e.remove()})();</script>
 <div class="tg-card tg-temporada" id="navidad2026" data-desde="2026-12-01T00:00:00-05:00" data-hasta="2026-12-26T23:59:59-05:00">
   <span class="tg-eyebrow"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg>Navidad 2026</span>
   <h2>¡Feliz Navidad, familia CDA!</h2>
@@ -568,6 +583,13 @@ footer .motto{font-weight:800;color:var(--ink)}
       <div class="where"><span><b>Dirección:</b> 9227 2nd Avenue, Orlando, FL 32824</span><span><b>Teléfono:</b> (321) 315-1506</span></div>
       <div class="events" id="eventos">
         <span class="eyebrow">Próximos eventos</span>
+        <article class="event" data-hasta="2026-12-06T23:59:00-05:00">
+          <div class="date"><b>6</b><span>Dic</span></div>
+          <div class="info">
+            <h3>Culto dominical con Santa Cena</h3>
+            <p>Domingo 6 de diciembre a las 12:00 pm. Celebramos juntos la Santa Cena del Señor. ¡Te esperamos!</p>
+          </div>
+        </article>
       </div>
     </div>
   </section>
