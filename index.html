@@ -969,8 +969,8 @@ footer .motto{font-weight:800;color:var(--ink)}
   // Botón Escríbenos
   var fb=document.getElementById('fabBtn'),fp=document.getElementById('fabPanel'),ft=document.getElementById('fabTxt');
   function fab(open){fp.hidden=!open;fb.setAttribute('aria-expanded',open);ft.textContent=open?'Cerrar':'Escríbenos';if(open)fp.querySelector('a').focus()}
-  fb.addEventListener('click',function(){fab(fp.hidden)});
-  document.querySelectorAll('.ask-link').forEach(function(l){l.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();fab(true)})});
+  fb.addEventListener('click',function(){if(window.CDABot){fab(false);CDABot.abrir();return}fab(fp.hidden)});
+  document.querySelectorAll('.ask-link').forEach(function(l){l.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();if(window.CDABot){CDABot.abrir('¿Cómo me conecto a la oración de las 5 am?');return}fab(true)})});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!fp.hidden){fab(false);fb.focus()}});
   document.addEventListener('click',function(e){if(!fp.hidden&&!document.getElementById('fab').contains(e.target))fab(false)});
 
@@ -1028,5 +1028,7 @@ footer .motto{font-weight:800;color:var(--ink)}
 })();
 </script>
 
+<script>window.CDA_ASISTENTE={plataforma:"web",hoja:"https://script.google.com/macros/s/AKfycbw-zcyu8wpUvZtUj7t_XL_ZbPlL39O_3JqJW18eXIGAOZuATd5KVYjqDSXmknMXVgOpGw/exec"};</script>
+<script src="asistente.js?v=1" defer></script>
 </body>
 </html>
